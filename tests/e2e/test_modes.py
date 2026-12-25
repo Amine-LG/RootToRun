@@ -12,7 +12,7 @@ def test_practice_server(page, practice_server):
     expect(page.locator(".env-line")).to_contain_text("recorded")
     page.get_by_test_id("start-investigating").click()
     page.locator(".lesson-step [data-testid=replay]").nth(1).click()
-    expect(page.locator(".lesson-step .screen").first).to_contain_text("OOMKilled exit=137", timeout=8000)
+    expect(page.locator(".lesson-step .screen").first).to_contain_text("OOMKilled exit=137")
     assert page.errors == []
 
 

@@ -159,7 +159,7 @@ CREDIT_LINKS = """() => { const c = document.querySelector('[data-testid=foot-cr
 
 def _credit(page):
     expect(page.get_by_test_id("foot-credit")).to_be_visible()
-    return page.wait_for_function(CREDIT_LINKS, timeout=10000).json_value()
+    return page.wait_for_function(CREDIT_LINKS).json_value()
 
 
 def test_footer_credits_the_creator_and_links_the_repository_when_set(page, repo_server):

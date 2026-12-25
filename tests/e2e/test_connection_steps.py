@@ -69,7 +69,7 @@ def test_connect_then_approve_then_kubeadmin_in_order(page, practice_server):
     # the server's first answers can be slow on a busy runner (Windows CI, two browsers on two CPUs): wait for the page
     page.wait_for_selector("main .page:not(:has(.sk-page))", timeout=60_000)
     steps = page.locator(".cn-steps h3")
-    expect(steps).to_have_count(4, timeout=15_000)
+    expect(steps).to_have_count(4)
     expect(steps.nth(0)).to_contain_text("Your learner account")
     expect(steps.nth(1)).to_contain_text("Approve this cluster")
     expect(steps.nth(2)).to_contain_text("kubeadmin")

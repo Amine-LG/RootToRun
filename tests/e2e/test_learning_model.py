@@ -117,7 +117,7 @@ def test_lab_and_incident_places_are_in_the_url_and_survive_reload(page, static_
     expect(page).to_have_url(re.compile(r"stage=investigate"))
     assert page.locator(".notice").count() == 0, "findings must not be shown before the command is run"
     page.locator(".lesson-step [data-testid=replay]").first.click()
-    expect(page.locator(".notice").first).to_be_visible(timeout=8000)
+    expect(page.locator(".notice").first).to_be_visible()
     page.get_by_role("button", name="I have a theory").click()
     page.locator("textarea.diag").fill("work in progress: the selector looks wrong")
     page.wait_for_timeout(900)  # the draft is saved as the learner types
