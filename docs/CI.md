@@ -82,6 +82,11 @@ filled in when it runs); read-only commands run without asking. The owner's revi
 GitHub starts no trusted workflow on a review: after approving or withdrawing an approval, the owner re-runs
 `ci-guard`, or adds or removes any label on the pull request. A new commit always needs a new approval. The comparison
 API lists at most 300 files: that size, an incomplete listing or a file tree too large to read requires review too.
+`ci-guard` needs a repository setting. GitHub blocks `pull_request_target` in public repositories by default, so the
+Actions policy "ci-guard may use pull_request_target" (Settings → Actions → Policies) allows that event for
+`.github/workflows/ci-guard.yml` alone; every other workflow keeps the default block. Without the policy, or after
+renaming the file, `ci-guard` ends as "startup failure", never reports, and no pull request can merge.
+
 `.github/CODEOWNERS` asks the owner for reviews but blocks nothing by itself: "Require review from Code Owners" stays
 off, because the owner cannot approve their own pull requests.
 
