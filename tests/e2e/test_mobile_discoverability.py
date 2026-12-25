@@ -78,11 +78,11 @@ def test_choosing_a_starting_point_brings_its_start_button_on_screen(browser, st
     wait_true(page, "() => { const a = scrollY; return new Promise(r => setTimeout(() => r(scrollY === a), 200)) }")
     page.get_by_test_id("route-beginner").tap()
     expect(page.get_by_test_id("route-beginner")).to_have_attribute("aria-checked", "true")
-    wait_true(page, ON_SCREEN, "[data-testid=start-learning]", timeout=5_000)
+    wait_true(page, ON_SCREEN, "[data-testid=start-learning]")
     # another choice: its own button is brought on screen too
     page.get_by_test_id("route-kube-to-openshift").tap()
     expect(page.get_by_test_id("start-learning")).to_contain_text("custom resources")
-    wait_true(page, ON_SCREEN, "[data-testid=start-learning]", timeout=5_000)
+    wait_true(page, ON_SCREEN, "[data-testid=start-learning]")
     assert page.errors == []
     ctx.close()
 

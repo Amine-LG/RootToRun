@@ -50,10 +50,18 @@ def static_site(tmp_path_factory):
     srv.shutdown()
 
 
+# How long expect() waits, in milliseconds. Playwright's default is 5 s, but Firefox on a new Windows runner can draw
+# nothing for longer than that, also after the warm-up below: on 21 December it froze for 5.5 s with every answer already
+# in, then drew the right page, and a different test failed the same way on 9 November. 30 s is what clicks and
+# navigation wait already. A passing check returns at once, so only a real failure takes longer.
+PATIENCE = 30_000
+
+
 @pytest.fixture(scope="session")
 def browser():
     pw = pytest.importorskip("playwright.sync_api")
     import os
+    pw.expect.set_options(timeout=PATIENCE)
     with pw.sync_playwright() as p:
         b = getattr(p, os.environ.get("E2E_BROWSER", "firefox")).launch()  # E2E_BROWSER=chromium for a second engine
         warm_up(b)

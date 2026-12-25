@@ -161,7 +161,7 @@ def test_tab_reaches_every_box_and_keeps_it_in_view(page, static_site):
         page.keyboard.press('Tab')
         # the view pans to the focused box after the key press; it must get there (it was checked too early under load)
         try:
-            wait_true(page, in_view, timeout=5000)
+            wait_true(page, in_view)
         except PlaywrightTimeout:
             raise AssertionError(page.evaluate('document.activeElement.outerHTML.slice(0,120)')) from None
 

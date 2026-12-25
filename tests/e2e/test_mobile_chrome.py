@@ -345,7 +345,7 @@ def test_back_never_lands_on_a_leftover_overlay_entry(browser, static_site):
     pg.get_by_test_id("menu-close").tap()
     pg.get_by_test_id("menu-open").tap()
     # it opens and stays open (waited for, not slept on: a busy Windows runner took longer than 600 ms to show it)
-    expect(menu).to_be_visible(timeout=5000)
+    expect(menu).to_be_visible()
     pg.wait_for_timeout(600)
     assert menu.is_visible()
     pg.go_back()

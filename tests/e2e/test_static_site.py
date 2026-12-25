@@ -73,7 +73,7 @@ def test_lab_practice_replays_real_output(page, static_site):
     step.locator("[data-testid=replay]").first.click()
     screen = step.locator(".screen").first
     expect(screen).to_contain_text("recorded")
-    expect(screen.locator(".tx-table, .tx-out").first).to_be_visible(timeout=8000)
+    expect(screen.locator(".tx-table, .tx-out").first).to_be_visible()
     assert page.errors == []
 
 
@@ -102,7 +102,7 @@ def test_incident_flow(page, static_site):
     expect(page.locator(".pager-alert")).to_contain_text("503")
     page.get_by_test_id("start-investigating").click()
     page.locator(".lesson-step [data-testid=replay]").nth(1).click()
-    expect(page.locator(".lesson-step .screen").first).to_contain_text("<unset>", timeout=8000)
+    expect(page.locator(".lesson-step .screen").first).to_contain_text("<unset>")
     page.get_by_test_id("hint").click()
     expect(page.locator(".hint")).to_have_count(1)
     page.get_by_role("button", name="I have a theory").click()
@@ -262,7 +262,7 @@ def test_lab_commands_replay_their_recording(page, static_site):
     page.evaluate("document.querySelectorAll('details').forEach(d => d.open = true)")  # some commands sit in sections
     block = page.locator(".cmdblock").filter(has_text="oc whoami").first
     block.get_by_test_id("replay").click()
-    expect(block.locator(".screen")).to_contain_text("developer", timeout=8000)
+    expect(block.locator(".screen")).to_contain_text("developer")
     assert page.errors == []
 
 
